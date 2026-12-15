@@ -11,6 +11,7 @@ import type { Products } from "../_type/products";
 interface ProductCardProps {
   product: Products;
   priority?: boolean;
+  showAddToCart?: boolean;
 }
 
 const currencyFormatter = new Intl.NumberFormat("en-US", {
@@ -41,28 +42,20 @@ const COLOR_TRANSLATION_KEYS: Record<string, string> = {
 
 const CATEGORY_TRANSLATION_KEYS: Record<string, string> = {
   all: "categories.all",
-
   drink: "categories.drinks",
   drinks: "categories.drinks",
   beverage: "categories.drinks",
   beverages: "categories.drinks",
-
   cake: "categories.cakes",
   cakes: "categories.cakes",
-
   bakery: "categories.bakery",
-
   beer: "categories.beers",
   beers: "categories.beers",
-
   softdrink: "categories.softDrinks",
   softdrinks: "categories.softDrinks",
-
   snack: "categories.snacks",
   snacks: "categories.snacks",
-
   water: "categories.water",
-
   juice: "categories.juice",
   juices: "categories.juice",
 };
@@ -74,7 +67,11 @@ function normalizeTranslationValue(value: string): string {
     .replace(/[\s_-]+/g, "");
 }
 
-function ProductCard({ product, priority = false }: ProductCardProps) {
+function ProductCard({
+  product,
+  priority = false,
+  showAddToCart = true,
+}: ProductCardProps) {
   const dispatch = useCartDispatch();
   const { t } = useTranslation();
 
@@ -92,16 +89,12 @@ function ProductCard({ product, priority = false }: ProductCardProps) {
     typeof product.image === "string" ? product.image.trim() : "";
 
   const translateSize = (size: string): string => {
-    const normalized = normalizeTranslationValue(size);
-    const key = SIZE_TRANSLATION_KEYS[normalized];
-
+    const key = SIZE_TRANSLATION_KEYS[normalizeTranslationValue(size)];
     return key ? t(key) : size;
   };
 
   const translateColor = (color: string): string => {
-    const normalized = normalizeTranslationValue(color);
-    const key = COLOR_TRANSLATION_KEYS[normalized];
-
+    const key = COLOR_TRANSLATION_KEYS[normalizeTranslationValue(color)];
     return key ? t(key) : color;
   };
 
@@ -151,6 +144,7 @@ function ProductCard({ product, priority = false }: ProductCardProps) {
 
     dispatch({ type: "OPEN_CART" });
   };
+
   return (
     <article className="flex h-full w-full min-w-0 flex-col overflow-hidden rounded-2xl border border-gray-200 bg-white shadow-sm transition-shadow duration-200 hover:shadow-md">
       {/* Product image */}
@@ -191,7 +185,7 @@ function ProductCard({ product, priority = false }: ProductCardProps) {
         </h3>
 
         {/* Rating */}
-        <div className=" flex items-center gap-1.5">
+        <div className="flex items-center gap-1.5">
           <div className="flex items-center gap-0.5">
             {Array.from({ length: 5 }, (_, index) => (
               <Star
@@ -263,7 +257,7 @@ function ProductCard({ product, priority = false }: ProductCardProps) {
           </div>
         )}
 
-        {/* Price and add-to-cart */}
+        {/* Price and optional Add to Cart */}
         <div className="mt-auto flex min-w-0 items-center gap-2 border-t border-gray-100 pt-3">
           <div className="min-w-0 flex-1">
             <span className="block text-[10px] leading-none text-gray-400">
@@ -275,16 +269,18 @@ function ProductCard({ product, priority = false }: ProductCardProps) {
             </span>
           </div>
 
-          <Button
-            type="button"
-            size="sm"
-            onClick={handleAddToCart}
-            aria-label={`${t("customer.addToCart")} ${product.name}`}
-            className="h-9 shrink-0 rounded-full bg-teal-600 px-3 text-xs font-semibold text-white hover:bg-teal-700 sm:px-4"
-          >
-            <ShoppingCart className="mr-1.5 h-4 w-4 shrink-0" />
-            <span>{t("customer.addToCart")}</span>
-          </Button>
+          {showAddToCart && (
+            <Button
+              type="button"
+              size="sm"
+              onClick={handleAddToCart}
+              aria-label={`${t("customer.addToCart")} ${product.name}`}
+              className="h-9 shrink-0 rounded-full bg-teal-600 px-3 text-xs font-semibold text-white hover:bg-teal-700 sm:px-4"
+            >
+              <ShoppingCart className="mr-1.5 h-4 w-4 shrink-0" />
+              <span>{t("customer.addToCart")}</span>
+            </Button>
+          )}
         </div>
       </div>
     </article>

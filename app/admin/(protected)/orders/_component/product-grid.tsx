@@ -15,6 +15,10 @@ type ProductsResponse = {
   error?: string;
 };
 
+interface ProductsGridProps {
+  showAddToCart?: boolean;
+}
+
 function normalizeProduct(product: Partial<Products>): Products | null {
   const id = Number(product.id);
 
@@ -42,7 +46,7 @@ function normalizeProduct(product: Partial<Products>): Products | null {
   };
 }
 
-export function ProductsGrid() {
+export function ProductsGrid({ showAddToCart = true }: ProductsGridProps) {
   const [products, setProducts] = useState<Products[]>([]);
   const [activeCategory, setActiveCategory] = useState("All Products");
   const [searchQuery, setSearchQuery] = useState("");
@@ -170,7 +174,7 @@ export function ProductsGrid() {
 
   return (
     <section className="flex min-h-full w-full min-w-0 flex-col gap-4">
-      {/* Dashboard Header - Render only once */}
+      {/* Dashboard Header */}
       <div className="sticky top-0 z-30 shrink-0">
         <DashboardHeader
           products={products}
@@ -221,7 +225,11 @@ export function ProductsGrid() {
         ) : (
           <div className="grid grid-cols-2 gap-3 sm:grid-cols-3 xl:grid-cols-4">
             {filteredProducts.map((product) => (
-              <ProductCard key={product.id} product={product} />
+              <ProductCard
+                key={product.id}
+                product={product}
+                showAddToCart={showAddToCart}
+              />
             ))}
           </div>
         )}

@@ -14,7 +14,6 @@ import {
   Menu,
   LogOut,
   ShoppingBag,
-  Languages,
   Check,
 } from "lucide-react";
 
@@ -27,8 +26,8 @@ import { useLanguage } from "@/contexts/language-context";
 import { useTranslation } from "@/hooks/use-translation";
 
 import { LOCALE_LABELS, type Locale } from "@/lib/i18n";
-
 import { cn } from "@/lib/utils";
+
 import { Button } from "@/components/ui/button";
 
 import {
@@ -59,7 +58,7 @@ interface SidebarMenuLink {
 }
 
 /* =========================================================
-   LANGUAGE FLAG - IMAGE VERSION
+   LANGUAGE FLAG
 ========================================================= */
 
 function LanguageFlag({ locale }: { locale: Locale }) {
@@ -70,20 +69,7 @@ function LanguageFlag({ locale }: { locale: Locale }) {
 
   return (
     <span
-      className="
-        flex
-        h-7
-        w-7
-        shrink-0
-        items-center
-        justify-center
-        overflow-hidden
-        rounded-full
-        border
-        border-gray-200
-        bg-white
-        shadow-sm
-      "
+      className="flex h-7 w-7 shrink-0 items-center justify-center overflow-hidden rounded-full border border-gray-200 bg-white shadow-sm"
       aria-label={flagAlt}
     >
       <Image
@@ -92,12 +78,7 @@ function LanguageFlag({ locale }: { locale: Locale }) {
         width={28}
         height={28}
         unoptimized
-        className="
-          h-full
-          w-full
-          rounded-full
-          object-cover
-        "
+        className="h-full w-full rounded-full object-cover"
       />
     </span>
   );
@@ -113,24 +94,19 @@ export function Sidebar() {
   const { locale, setLocale, isReady } = useLanguage();
   const { t } = useTranslation();
 
-  const languages: Locale[] = ["en", "km"];
-
   const pathname = usePathname() || "/";
 
-  const [transactionCount, setTransactionCount] = React.useState(0);
+  const languages: Locale[] = ["en", "km"];
 
-  // Dynamic company branding.
+  const [transactionCount, setTransactionCount] = React.useState(0);
   const [storeName, setStoreName] = React.useState("BunChheang Cafe");
   const [storeLogo, setStoreLogo] = React.useState("");
-
-  // Current authenticated role.
   const [currentRole, setCurrentRole] = React.useState<UserRole | null>(null);
 
-  // Prevent unnecessary transaction-count requests.
   const lastTransactionFetch = React.useRef(0);
 
   /* =======================================================
-     LOAD COMPANY NAME, LOGO AND USER ROLE
+     LOAD STORE BRANDING AND USER ROLE
   ======================================================= */
 
   const loadStoreBranding = React.useCallback(async () => {
@@ -200,19 +176,18 @@ export function Sidebar() {
   }, []);
 
   /* =======================================================
-     SIDEBAR DATA EFFECTS
+     SIDEBAR EFFECTS
   ======================================================= */
 
   React.useEffect(() => {
-    lastTransactionFetch.current = Date.now();
-
-    loadTransactionCount();
     loadStoreBranding();
+    loadTransactionCount();
+
+    lastTransactionFetch.current = Date.now();
 
     const handleFocus = () => {
       const now = Date.now();
 
-      // Prevent repeated requests within 30 seconds.
       if (now - lastTransactionFetch.current < 30000) {
         return;
       }
@@ -247,111 +222,67 @@ export function Sidebar() {
   ======================================================= */
 
   function isLinkActive(href: string) {
-    return pathname === href;
+    return pathname === href || pathname.startsWith(`${href}/`);
   }
 
   /* =======================================================
-     ROLE-BASED MOBILE MENU
+     STAFF MENU
+     ORDERS + PRODUCTS + TRANSACTIONS
   ======================================================= */
 
-  const mobileLinks: SidebarMenuLink[] =
-    currentRole === null
-      ? []
-      : currentRole === "STAFF"
-        ? [
-            {
-              icon: <ShoppingCart className="h-4 w-4" />,
-              label: t("navigation.orders"),
-              href: "/admin/orders",
-            },
-            {
-              icon: <ShoppingBag className="h-4 w-4" />,
-              label: t("navigation.userOrders"),
-              href: "/admin/user-orders",
-            },
-            {
-              icon: <CreditCard className="h-4 w-4" />,
-              label: t("navigation.transactions"),
-              href: "/admin/transactions",
-            },
-          ]
-        : [
-            {
-              icon: <Home className="h-4 w-4" />,
-              label: t("navigation.overview"),
-              href: "/admin/overview",
-            },
-            {
-              icon: <ShoppingCart className="h-4 w-4" />,
-              label: t("navigation.orders"),
-              href: "/admin/orders",
-            },
-            {
-              icon: <CreditCard className="h-4 w-4" />,
-              label: t("navigation.transactions"),
-              href: "/admin/transactions",
-            },
-            {
-              icon: <Settings className="h-4 w-4" />,
-              label: t("navigation.settings"),
-              href: "/admin/settings",
-            },
-          ];
+  const staffLinks: SidebarMenuLink[] = [
+    {
+      icon: <ShoppingCart className="h-4 w-4" />,
+      label: t("navigation.orders"),
+      href: "/admin/orders",
+    },
+    {
+      icon: <Package className="h-4 w-4" />,
+      label: t("navigation.products"),
+      href: "/admin/products",
+    },
+    {
+      icon: <CreditCard className="h-4 w-4" />,
+      label: t("navigation.transactions"),
+      href: "/admin/transactions",
+      badge: transactionCount > 0 ? String(transactionCount) : undefined,
+    },
+  ];
 
   /* =======================================================
-     DESKTOP MENU LINKS
+     ADMIN AND OWNER MENU
   ======================================================= */
 
-  const menuLinks: SidebarMenuLink[] =
-    currentRole === null
-      ? []
-      : currentRole === "STAFF"
-        ? [
-            {
-              icon: <ShoppingCart />,
-              label: t("navigation.orders"),
-              href: "/admin/orders",
-            },
-            {
-              icon: <ShoppingBag />,
-              label: t("navigation.userOrders"),
-              href: "/admin/user-orders",
-            },
-            {
-              icon: <CreditCard />,
-              label: t("navigation.transactions"),
-              href: "/admin/transactions",
-              badge:
-                transactionCount > 0 ? String(transactionCount) : undefined,
-            },
-          ]
-        : [
-            {
-              icon: <Home />,
-              label: t("navigation.overview"),
-              href: "/admin/overview",
-            },
-            {
-              icon: <ShoppingCart />,
-              label: t("navigation.orders"),
-              href: "/admin/orders",
-            },
-            {
-              icon: <ShoppingBag />,
-              label: t("navigation.userOrders"),
-              href: "/admin/user-orders",
-            },
-            {
-              icon: <CreditCard />,
-              label: t("navigation.transactions"),
-              href: "/admin/transactions",
-              badge:
-                transactionCount > 0 ? String(transactionCount) : undefined,
-            },
-          ];
+  const adminLinks: SidebarMenuLink[] = [
+    {
+      icon: <Home className="h-4 w-4" />,
+      label: t("navigation.overview"),
+      href: "/admin/overview",
+    },
+    {
+      icon: <ShoppingCart className="h-4 w-4" />,
+      label: t("navigation.orders"),
+      href: "/admin/orders",
+    },
+    {
+      icon: <ShoppingBag className="h-4 w-4" />,
+      label: t("navigation.userOrders"),
+      href: "/admin/user-orders",
+    },
+    {
+      icon: <CreditCard className="h-4 w-4" />,
+      label: t("navigation.transactions"),
+      href: "/admin/transactions",
+      badge: transactionCount > 0 ? String(transactionCount) : undefined,
+    },
+  ];
+
+  const mobileLinks = currentRole === "STAFF" ? staffLinks : adminLinks;
+
+  const menuLinks = currentRole === "STAFF" ? staffLinks : adminLinks;
 
   /* =======================================================
-     SIDEBAR
+     SIDEBAR UI
   ======================================================= */
 
   return (
@@ -360,50 +291,19 @@ export function Sidebar() {
 
       {isOpen && (
         <div
-          className="
-            fixed
-            inset-0
-            z-40
-            bg-black/50
-            lg:hidden
-          "
+          className="fixed inset-0 z-40 bg-black/50 lg:hidden"
           onClick={close}
         />
       )}
 
       {/* MOBILE MENU BUTTON */}
 
-      <div
-        className="
-          fixed
-          left-4
-          top-[72px]
-          z-50
-          flex
-          items-center
-          lg:hidden
-        "
-      >
+      <div className="fixed left-4 top-[72px] z-50 flex items-center lg:hidden">
         <DropdownMenu>
           <DropdownMenuTrigger asChild>
             <Button
               variant="ghost"
-              className="
-                flex
-                h-8
-                w-8
-                items-center
-                justify-center
-                rounded-full
-                bg-gradient-to-b
-                from-teal-400/50
-                to-teal-600/50
-                text-white
-                shadow-md
-                transition
-                hover:from-teal-500/50
-                hover:to-teal-700
-              "
+              className="flex h-8 w-8 items-center justify-center rounded-full bg-gradient-to-b from-teal-400/50 to-teal-600/50 text-white shadow-md transition hover:from-teal-500/50 hover:to-teal-700"
             >
               <Menu className="h-5 w-5" />
             </Button>
@@ -411,37 +311,25 @@ export function Sidebar() {
 
           <DropdownMenuContent
             align="start"
-            className="
-              w-52
-              rounded-xl
-              border
-              border-gray-100
-              bg-white
-              shadow-md
-            "
+            className="w-52 rounded-xl border border-gray-100 bg-white shadow-md"
           >
             {mobileLinks.map((link) => (
               <DropdownMenuItem key={link.href} asChild>
-                <Link href={link.href} className="flex items-center gap-2">
+                <Link
+                  href={link.href}
+                  className={cn(
+                    "flex items-center gap-2",
+                    isLinkActive(link.href) && "bg-teal-50 text-teal-700",
+                  )}
+                >
                   {link.icon}
                   {link.label}
 
-                  {link.href === "/admin/transactions" &&
-                    transactionCount > 0 && (
-                      <span
-                        className="
-                          ml-auto
-                          rounded-full
-                          bg-red-500
-                          px-2
-                          py-0.5
-                          text-xs
-                          text-white
-                        "
-                      >
-                        {transactionCount}
-                      </span>
-                    )}
+                  {link.badge && (
+                    <span className="ml-auto rounded-full bg-red-500 px-2 py-0.5 text-xs text-white">
+                      {link.badge}
+                    </span>
+                  )}
                 </Link>
               </DropdownMenuItem>
             ))}
@@ -460,49 +348,15 @@ export function Sidebar() {
 
       <div
         className={cn(
-          `
-            fixed
-            inset-y-0
-            left-0
-            z-50
-            flex
-            flex-col
-            border-r
-            border-gray-200
-            bg-white
-            transition-all
-            duration-300
-            ease-in-out
-          `,
+          "fixed inset-y-0 left-0 z-50 flex flex-col border-r border-gray-200 bg-white transition-all duration-300 ease-in-out",
           isCollapsed ? "w-16" : "w-64",
           isOpen ? "translate-x-0" : "-translate-x-full lg:translate-x-0",
         )}
       >
         {/* LOGO */}
 
-        <div
-          className="
-            flex
-            items-center
-            gap-2
-            border-b
-            border-gray-200
-            p-4
-          "
-        >
-          <div
-            className="
-              flex
-              h-8
-              w-8
-              shrink-0
-              items-center
-              justify-center
-              overflow-hidden
-              rounded-lg
-              bg-teal-50
-            "
-          >
+        <div className="flex items-center gap-2 border-b border-gray-200 p-4">
+          <div className="flex h-8 w-8 shrink-0 items-center justify-center overflow-hidden rounded-lg bg-teal-50">
             {storeLogo ? (
               <Image
                 src={storeLogo}
@@ -524,7 +378,7 @@ export function Sidebar() {
           )}
         </div>
 
-        {/* CIRCULAR COUNTRY FLAG LANGUAGE SWITCHER */}
+        {/* LANGUAGE SWITCHER */}
 
         <div
           className={cn(
@@ -572,16 +426,7 @@ export function Sidebar() {
               side={isCollapsed ? "right" : "bottom"}
               align={isCollapsed ? "start" : "center"}
               sideOffset={8}
-              className="
-        w-52
-        rounded-2xl
-        border
-        border-white/70
-        bg-white/95
-        p-1.5
-        shadow-xl
-        backdrop-blur-2xl
-      "
+              className="w-52 rounded-2xl border border-white/70 bg-white/95 p-1.5 shadow-xl backdrop-blur-2xl"
             >
               {languages.map((language) => (
                 <DropdownMenuItem
@@ -611,17 +456,7 @@ export function Sidebar() {
 
         {/* NAVIGATION */}
 
-        <nav
-          className="
-            flex-1
-            space-y-6
-            overflow-y-auto
-            px-2
-            py-4
-          "
-        >
-          {/* MENU */}
-
+        <nav className="flex-1 space-y-6 overflow-y-auto px-2 py-4">
           {currentRole !== null && (
             <SidebarSection
               title=""
@@ -631,7 +466,7 @@ export function Sidebar() {
             />
           )}
 
-          {/* INVENTORY - OWNER / ADMIN ONLY */}
+          {/* INVENTORY - ADMIN AND OWNER */}
 
           {currentRole !== null && currentRole !== "STAFF" && (
             <SidebarSection
@@ -658,7 +493,7 @@ export function Sidebar() {
             />
           )}
 
-          {/* OTHERS - OWNER / ADMIN ONLY */}
+          {/* SETTINGS - ADMIN AND OWNER */}
 
           {currentRole !== null && currentRole !== "STAFF" && (
             <SidebarSection
@@ -675,7 +510,7 @@ export function Sidebar() {
             />
           )}
 
-          {/* EXTRA LINKS */}
+          {/* LOGOUT */}
 
           <div className="mt-6 space-y-1">
             <SidebarLink
@@ -690,16 +525,7 @@ export function Sidebar() {
 
         {/* PROFILE */}
 
-        <div
-          className="
-            flex
-            items-center
-            gap-2
-            border-t
-            border-gray-200
-            p-4
-          "
-        >
+        <div className="flex items-center gap-2 border-t border-gray-200 p-4">
           {!isCollapsed && (
             <div className="flex flex-col">
               <span className="text-sm font-medium text-gray-900">
@@ -717,26 +543,7 @@ export function Sidebar() {
           type="button"
           onClick={toggle}
           aria-label={isCollapsed ? "Expand sidebar" : "Collapse sidebar"}
-          className="
-            absolute
-            right-[-12px]
-            top-[72px]
-            hidden
-            h-6
-            w-8
-            items-center
-            justify-center
-            rounded-l-full
-            bg-gradient-to-b
-            from-teal-300/50
-            to-teal-500/50
-            text-white
-            shadow-md
-            transition
-            hover:from-teal-400/50
-            hover:to-teal-600
-            lg:flex
-          "
+          className="absolute right-[-12px] top-[72px] hidden h-6 w-8 items-center justify-center rounded-l-full bg-gradient-to-b from-teal-300/50 to-teal-500/50 text-white shadow-md transition hover:from-teal-400/50 hover:to-teal-600 lg:flex"
         >
           {isCollapsed ? (
             <ChevronRight className="h-4 w-4" />
@@ -775,35 +582,16 @@ function SidebarLink({
       asChild
       variant="ghost"
       className={cn(
-        `
-          relative
-          w-full
-          justify-start
-          text-gray-700
-        `,
+        "relative w-full justify-start text-gray-700",
         active
-          ? `
-              bg-teal-600
-              text-white
-              hover:bg-teal-600
-            `
-          : `
-              hover:bg-teal-50
-              hover:text-teal-700
-            `,
+          ? "bg-teal-600 text-white hover:bg-teal-600"
+          : "hover:bg-teal-50 hover:text-teal-700",
         isCollapsed && "justify-center px-2",
       )}
     >
       <Link
         href={href}
-        className="
-          flex
-          items-center
-          gap-3
-          rounded-md
-          px-2
-          py-2
-        "
+        className="flex items-center gap-3 rounded-md px-2 py-2"
       >
         <span className="h-4 w-4 shrink-0">{icon}</span>
 
@@ -812,16 +600,7 @@ function SidebarLink({
         {!isCollapsed && badge && (
           <span
             className={cn(
-              `
-                ml-auto
-                inline-flex
-                items-center
-                justify-center
-                rounded-full
-                px-1.5
-                py-0.5
-                text-xs
-              `,
+              "ml-auto inline-flex items-center justify-center rounded-full px-1.5 py-0.5 text-xs",
               active ? "bg-white/20 text-white" : "bg-red-500 text-white",
             )}
           >
@@ -865,18 +644,8 @@ function SidebarSection({
 }: SidebarSectionProps) {
   return (
     <div>
-      {!isCollapsed && (
-        <p
-          className="
-            mb-2
-            px-2
-            text-xs
-            font-semibold
-            text-gray-400
-          "
-        >
-          {title}
-        </p>
+      {!isCollapsed && title && (
+        <p className="mb-2 px-2 text-xs font-semibold text-gray-400">{title}</p>
       )}
 
       <div className="space-y-1">
