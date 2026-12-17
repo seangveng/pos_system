@@ -1,6 +1,6 @@
 {
   "common": {
-    "appName": "Happy Birds",
+    "appName": "HENG22 Mart",
     "dashboard": "Dashboard",
     "overview": "Overview",
     "home": "Home",
@@ -672,7 +672,7 @@
     "myOrders": "My Orders",
     "contactUs": "Contact Us",
     "aboutUs": "About Us",
-    "welcome": "Welcome to Happy Birds"
+    "welcome": "Welcome to Heng22 Mart! Explore our wide range of products and enjoy a seamless shopping experience."
   },
   "cart": {
     "title": "Cart Details",

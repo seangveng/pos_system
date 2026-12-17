@@ -93,7 +93,7 @@ export function StoreSettings({
               value={settings.email}
               onChange={(event) => onChange("email", event.target.value)}
               disabled={readOnly}
-              placeholder="hello@happybirds.com"
+              placeholder="heng22mart@gmail.com"
               className={inputClass}
             />
           </Field>

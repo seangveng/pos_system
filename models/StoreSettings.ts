@@ -26,7 +26,7 @@ const StoreSettingsSchema = new Schema<IStoreSettings>(
   {
     storeName: {
       type: String,
-      default: "Happy Birds",
+      default: "HENG22 Mart",
       trim: true,
     },
     logo: {
@@ -67,7 +67,7 @@ const StoreSettingsSchema = new Schema<IStoreSettings>(
 
     receiptFooter: {
       type: String,
-      default: "Thank you for support with BUN CHHEANG CAFE!",
+      default: "Thank you for support with HENG22 Mart!",
     },
     showLogoOnReceipt: {
       type: Boolean,

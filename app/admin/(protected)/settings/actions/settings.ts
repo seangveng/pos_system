@@ -11,15 +11,15 @@ export const SETTINGS_API_URL = "/api/admin/settings";
 
 export const DEFAULT_SETTINGS: AppSettings = {
   store: {
-    storeName: "BUN CHHEANG CAFE",
+    storeName: "HENG22 Mart",
     logo: "",
     phone: "",
-    email: "hello@bunchheangcafe.com",
+    email: "heng22mart@gmail.com",
     address: "",
     currency: "USD",
     taxEnabled: false,
     taxRate: 0,
-    receiptFooter: "Thank you for support with BUN CHHEANG CAFE!",
+    receiptFooter: "Thank you for support with HENG22 Mart!",
     showLogoOnReceipt: true,
     allowOnlineOrders: true,
     allowCashPayments: true,
@@ -27,7 +27,7 @@ export const DEFAULT_SETTINGS: AppSettings = {
   },
   account: {
     fullName: "",
-    email: "",
+    email: "heng22mart@gmail.com",
     phone: "",
   },
   notifications: {

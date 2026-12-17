@@ -3,3 +3,5 @@ allowBuilds:
   "@swc/core": true
   "@tailwindcss/oxide": true
   sharp: true
+minimumReleaseAgeExclude:
+  - mongoose@9.13.5

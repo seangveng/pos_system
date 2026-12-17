@@ -23,8 +23,8 @@ const kantumruy = Kantumruy_Pro({
 });
 
 export const metadata: Metadata = {
-  title: "Happy Birds - POS Dashboard",
-  description: "Happy Birds point of sale and business management system",
+  title: "Heng22 Mart",
+  description: "HENG22 Mart point of sale and business management system",
 };
 
 const themeScript = `
