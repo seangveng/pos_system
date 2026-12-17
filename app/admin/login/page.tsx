@@ -78,7 +78,10 @@ export default function AdminLoginPage() {
   }
 
   return (
-    <main className="flex min-h-screen items-center justify-center bg-muted/40 px-4 py-6 sm:px-6">
+    <main
+      lang="km"
+      className="flex min-h-screen items-center justify-center bg-muted/40 px-4 py-6 font-[var(--font-kantumruy)] sm:px-6"
+    >
       <div className="w-full max-w-4xl space-y-4">
         {/* BRAND */}
         <div className="flex flex-col items-center gap-2 text-center">
@@ -219,7 +222,7 @@ export default function AdminLoginPage() {
             {/* RIGHT IMAGE PANEL */}
             <div className="relative hidden min-h-[420px] overflow-hidden bg-neutral-950 md:block lg:min-h-[440px]">
               <Image
-                src="/image/heng22mart.webp"
+                src="/image/jieydaen.webp"
                 alt="HENG22 Mart"
                 fill
                 priority
