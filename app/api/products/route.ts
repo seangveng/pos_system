@@ -48,6 +48,8 @@ export async function GET() {
       },
     );
   } catch (error) {
+    console.error("[API /api/products] Failed to load products:", error);
+
     return NextResponse.json(
       {
         success: false,
