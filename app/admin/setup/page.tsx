@@ -118,7 +118,7 @@ export default function OwnerSetupPage() {
             H
           </div>
 
-          <h1 className="text-2xl font-bold tracking-tight">Heng22 Mart</h1>
+          <h1 className="text-2xl font-bold tracking-tight">Jiey Daen</h1>
 
           <p className="mt-2 text-sm text-slate-400">
             Initial Owner Account Setup
@@ -344,7 +344,7 @@ export default function OwnerSetupPage() {
         </section>
 
         <p className="mt-6 text-center text-xs text-slate-500">
-          Secure initial registration · Heng22 Mart
+          Secure initial registration · Jiey Daen
         </p>
       </div>
     </main>

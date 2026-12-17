@@ -112,7 +112,7 @@ export default function AdminLoginPage() {
                 {/* HEADER */}
                 <div className="mb-2 flex flex-col items-center gap-1.5 text-center">
                   <h2 className="text-xl font-bold tracking-tight sm:text-2xl">
-                    សូមស្វាគមន៍មកកាន់ Heng22 Mart
+                    សូមស្វាគមន៍មកកាន់ ជាយដែន
                   </h2>
 
                   <p className="text-xs text-muted-foreground sm:text-sm">
@@ -223,7 +223,7 @@ export default function AdminLoginPage() {
             <div className="relative hidden min-h-[420px] overflow-hidden bg-neutral-950 md:block lg:min-h-[440px]">
               <Image
                 src="/image/jieydaen.webp"
-                alt="HENG22 Mart"
+                alt="Jiey Daen"
                 fill
                 priority
                 sizes="(max-width: 768px) 0px, 50vw"
@@ -236,11 +236,11 @@ export default function AdminLoginPage() {
         {/* FOOTER */}
         <div className="space-y-1 text-center">
           <p className="text-xs text-muted-foreground">
-            ផ្ទាំងគ្រប់គ្រង់ទិន្ន័យរបស់ HENG22 MART
+            ផ្ទាំងគ្រប់គ្រង់ទិន្ន័យរបស់ ជាយដែន
           </p>
 
           <p className="text-[11px] text-muted-foreground">
-            © {new Date().getFullYear()} HENG22 Mart. All rights reserved.
+            © {new Date().getFullYear()} Jiey Daen. All rights reserved.
           </p>
         </div>
       </div>

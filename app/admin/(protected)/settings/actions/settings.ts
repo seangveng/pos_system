@@ -11,15 +11,15 @@ export const SETTINGS_API_URL = "/api/admin/settings";
 
 export const DEFAULT_SETTINGS: AppSettings = {
   store: {
-    storeName: "HENG22 Mart",
+    storeName: "Jiey Daen",
     logo: "",
     phone: "",
-    email: "heng22mart@gmail.com",
+    email: "jieydaen@gmail.com",
     address: "",
     currency: "USD",
     taxEnabled: false,
     taxRate: 0,
-    receiptFooter: "Thank you for support with HENG22 Mart!",
+    receiptFooter: "Thank you for support with Jiey Daen!",
     showLogoOnReceipt: true,
     allowOnlineOrders: true,
     allowCashPayments: true,
@@ -27,7 +27,7 @@ export const DEFAULT_SETTINGS: AppSettings = {
   },
   account: {
     fullName: "",
-    email: "heng22mart@gmail.com",
+    email: "jieydaen@gmail.com",
     phone: "",
   },
   notifications: {
