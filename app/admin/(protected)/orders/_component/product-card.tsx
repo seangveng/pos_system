@@ -83,7 +83,9 @@ function ProductCard({
   const [imageError, setImageError] = useState(false);
 
   const price = Number(product.price) || 0;
-  const rating = Math.max(0, Math.min(5, Number(product.rating) || 0));
+
+  // Display a fixed 4-star rating for every product.
+  const rating = 4;
 
   const imageSrc =
     typeof product.image === "string" ? product.image.trim() : "";
@@ -177,6 +179,7 @@ function ProductCard({
 
       {/* Product details */}
       <div className="flex min-w-0 flex-1 flex-col p-2 sm:p-4">
+        {/* Product name */}
         <h3
           title={product.name}
           className="line-clamp-2 min-h-10 break-words text-sm font-semibold leading-5 text-gray-900 sm:text-base"
@@ -184,14 +187,27 @@ function ProductCard({
           {product.name}
         </h3>
 
-        {/* Rating */}
-        <div className="flex items-center gap-1.5">
+        {/* Product description */}
+        {product.description?.trim() && (
+          <p
+            title={product.description}
+            className="mt-1 line-clamp-2 text-xs leading-5 text-gray-500 sm:text-sm"
+          >
+            {product.description}
+          </p>
+        )}
+
+        {/* Fixed 4-star rating */}
+        <div
+          className="mt-2 flex items-center gap-1.5"
+          aria-label="Rated 4 out of 5 stars"
+        >
           <div className="flex items-center gap-0.5">
             {Array.from({ length: 5 }, (_, index) => (
               <Star
                 key={index}
                 className={`h-3.5 w-3.5 shrink-0 ${
-                  index < Math.floor(rating)
+                  index < rating
                     ? "fill-amber-400 text-amber-400"
                     : "text-gray-300"
                 }`}
