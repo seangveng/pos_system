@@ -1,16 +1,6 @@
 import mongoose from "mongoose";
 
 // ============================================================
-// MONGODB CONFIGURATION
-// ============================================================
-
-const MONGODB_URI: string | undefined = process.env.MONGODB_URI;
-
-if (!MONGODB_URI) {
-  throw new Error("Please define MONGODB_URI in .env.local");
-}
-
-// ============================================================
 // MONGOOSE CACHE
 // ============================================================
 
@@ -36,6 +26,14 @@ const cached: MongooseCache =
 // ============================================================
 
 export default async function connectDB(): Promise<typeof mongoose> {
+  // Read the environment variable only when connecting.
+  // This prevents build-time errors when the module is imported.
+  const MONGODB_URI = process.env.MONGODB_URI;
+
+  if (!MONGODB_URI) {
+    throw new Error("MONGODB_URI environment variable is not configured.");
+  }
+
   // Reuse a healthy connection.
   if (mongoose.connection.readyState === 1) {
     cached.conn = mongoose;
@@ -44,7 +42,7 @@ export default async function connectDB(): Promise<typeof mongoose> {
 
   // Reuse an ongoing connection attempt.
   if (!cached.promise) {
-    cached.promise = mongoose.connect(MONGODB_URI as string, {
+    cached.promise = mongoose.connect(MONGODB_URI, {
       bufferCommands: false,
 
       // Avoid waiting several minutes for an unavailable server.
