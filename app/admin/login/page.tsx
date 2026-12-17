@@ -91,7 +91,7 @@ export default function AdminLoginPage() {
 
           <div>
             <h1 className="text-xl font-bold tracking-tight sm:text-2xl">
-              HENG22 <span className="text-primary">MART</span>
+              JIEY <span className="text-primary">DAEN</span>
             </h1>
 
             <p className="mt-0.5 text-xs text-muted-foreground sm:text-sm">
